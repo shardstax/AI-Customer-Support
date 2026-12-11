@@ -1,0 +1,10 @@
+.git
+.venv
+.env
+.env.*
+credentials.json
+**/__pycache__
+dashboard/node_modules
+dashboard/dist
+supabase/.temp
+supabase/.branches

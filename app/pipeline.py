@@ -21,7 +21,7 @@ MAX_ATTEMPTS = 3
 def handle_message(gmail: Gmail, message_id: str) -> None:
     event = db.start_event(message_id)
     if event is None:
-        gmail.add_label(message_id, PROCESSED_LABEL)
+        # Another poll may still be handling this message.
         return
     try:
         status, result = process(gmail, message_id)
