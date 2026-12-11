@@ -13,7 +13,10 @@ class SectionMatches(Evaluator):
 
 class ActionMatches(Evaluator):
     def evaluate(self, ctx: EvaluatorContext) -> bool:
-        return ctx.output.action == ctx.expected_output["action"]
+        return ctx.output.action == ctx.expected_output["action"] and (
+            "proposed_action" not in ctx.expected_output
+            or ctx.output.proposed_action == ctx.expected_output["proposed_action"]
+        )
 
 
 if __name__ == "__main__":
@@ -24,7 +27,7 @@ if __name__ == "__main__":
     dataset = Dataset(
         name="golden-emails", cases=GOLDEN_EMAILS, evaluators=[SectionMatches(), ActionMatches()]
     )
-    report = dataset.evaluate_sync(decide, max_concurrency=2)
+    report = dataset.evaluate_sync(decide, max_concurrency=2, task_timeout=90)
     report.print()
     if report.failures or any(
         not result.value for case in report.cases for result in case.assertions.values()

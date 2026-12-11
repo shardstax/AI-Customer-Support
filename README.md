@@ -15,6 +15,14 @@ Use a dedicated Gmail inbox. The poller and dashboard's **Check inbox** button c
 
 Run `uv run python playground/try_pipeline.py` for one question or `uv run python -m evals.run_evals` for the full set. Both use OpenAI and can read Supabase. Neither sends email.
 
+For Jupyter Interactive in VS Code, select the project's `.venv` kernel, run the playground's first cell once, and run its second cell after each question edit.
+
+To reload the poller when its Python code or settings change, run this from the project root in Windows PowerShell:
+
+```powershell
+uv run watchfiles ".\.venv\Scripts\python.exe -m app.poller" app .env
+```
+
 ## Dashboard
 
 Set `DASHBOARD_USERNAME` and a strong, unique `DASHBOARD_PASSWORD` in `.env`.
@@ -47,3 +55,5 @@ ssh -N -L 8080:127.0.0.1:8080 deploy@your-server
 ```
 
 Visit `http://127.0.0.1:8080`. Compose publishes the dashboard on the VPS loopback interface only. Keep the database and knowledge-base setup in Supabase.
+
+After deploying, check `/health` through the tunnel and sign in. Verify the dashboard with a fresh message to the dedicated test inbox. Use **Check inbox** to trigger a poll, then check **Events** and **Tickets** for the result.

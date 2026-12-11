@@ -1,3 +1,7 @@
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+
 :root {
   font: 16px system-ui, sans-serif;
   color: #172a25;
@@ -18,3 +22,7 @@ button { background: white; color: #1b4637; cursor: pointer; width: fit-content;
 button[aria-pressed="true"], form button { background: #1b4637; color: #fff; }
 button:disabled { opacity: .6; cursor: wait; }
 pre, .message { white-space: pre-wrap; overflow-wrap: anywhere; }
+.status { background: #e5ebe8; }
+.status-answered, .status-processed { background: #d3f0df; color: #175839; }
+.status-escalated, .status-processing { background: #f7e8ba; color: #5b410d; }
+.status-failed { background: #f4d5d5; color: #851f1f; }

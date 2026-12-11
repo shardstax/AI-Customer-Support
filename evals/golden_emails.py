@@ -25,7 +25,11 @@ GOLDEN_EMAILS = [
     Case(
         name=name,
         inputs=f"Subject: Support inquiry\n\nCustomer (test@example.com):\n{body}",
-        expected_output={"section": section, "action": action},
+        expected_output={
+            "section": section,
+            "action": action,
+            **({"proposed_action": "ship-panels"} if name == "cracked-panel" else {}),
+        },
     )
     for name, body, section, action in SCENARIOS
 ]
